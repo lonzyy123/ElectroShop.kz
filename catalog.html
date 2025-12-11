@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог - ElectroShop.kz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">⚡ ElectroShop.kz</div>
+        <div class="nav-links">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html" style="color:var(--accent-color)">Каталог</a>
+            <a href="profile.html">Профиль</a>
+        </div>
+        <div class="controls" style="display: flex; align-items: center;">
+            <button id="theme-btn" class="theme-toggle">🌙</button>
+            <button id="cart-nav-btn" class="cart-nav-btn" onclick="toggleMiniCart()">
+                <i class="fas fa-shopping-cart"></i> 
+                <span class="cart-badge" id="cart-nav-count">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mini-cart" class="mini-cart">
+        <div class="mini-cart-header">
+            <h3>🛒 Моя корзина</h3>
+            <button onclick="toggleMiniCart()" style="background: none; border: none; font-size: 1.5rem; color: var(--text-color); cursor: pointer;">&times;</button>
+        </div>
+        
+        <div id="mini-cart-items-list" class="mini-cart-items-list">
+            </div>
+
+        <div class="mini-cart-footer">
+            <div style="display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: bold; margin-bottom: 15px;">
+                <span>Итого:</span>
+                <span id="mini-cart-total" style="color: var(--accent-color);">0 ₸</span>
+            </div>
+            <button class="btn" onclick="window.location.href='payment.html'">Перейти к оформлению</button>
+            <button class="btn btn-outline" onclick="toggleMiniCart()" style="margin-top: 10px; color: #888; border-color: #888; background: transparent;">Продолжить покупки</button>
+        </div>
+    </div>
+
+    <div class="container fade-in">
+        <h1>Каталог товаров</h1>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; margin-top: 30px;">
+            
+            <div class="card-3d" onclick="goToProduct(1)" style="cursor: pointer;">
+                <div style="height: 180px; border-radius: 10px; margin-bottom: 15px; background: url('https://resources.cdn-kaspi.kz/img/m/p/heb/hf9/86306884386846.jpg?format=gallery-large') center/cover;"></div>
+                <h3>Ноутбук Acer Nitro V 15 15.6" / 32 Гб / SSD 1000 Гб / Win 11 Pro / ANV15-51 / NH.QNBER.007</h3>
+                <p style="color:#666; font-size: 0.9rem;">игровой ноутбук</p>
+                <h4 style="color: var(--accent-color); margin: 15px 0; font-size: 1.2rem;">669 899 ₸</h4>
+                <button class="btn" onclick="event.stopPropagation(); goToProduct(1)">Подробнее / В корзину</button>
+            </div>
+            
+            <div class="card-3d" onclick="goToProduct(2)" style="cursor: pointer;">
+                <div style="height: 180px; border-radius: 10px; margin-bottom: 15px; background: url('https://resources.cdn-kaspi.kz/img/m/p/p24/p88/64170090.png?format=gallery-large') center/cover;"></div>
+                <h3>Смартфон Apple iPhone 17 Pro Max 1024Gb оранжевый</h3>
+                <p style="color:#666; font-size: 0.9rem;">это воплощение инноваций и стиля.</p>
+                <h4 style="color: var(--accent-color); margin: 15px 0; font-size: 1.2rem;">1 100 166 ₸</h4>
+                <button class="btn" onclick="event.stopPropagation(); goToProduct(2)">Подробнее / В корзину</button>
+            </div>
+            
+            <div class="card-3d" onclick="goToProduct(3)" style="cursor: pointer;">
+                <div style="height: 180px; border-radius: 10px; margin-bottom: 15px; background: url('https://resources.cdn-kaspi.kz/img/m/p/pab/pc3/35723922.jpg?format=gallery-large') center/cover;"></div>
+                <h3>Ноутбук Apple MacBook Air 13 2025 / 16 Гб / SSD 256 Гб / macOS / MW123</h3>
+                <p style="color:#666; font-size: 0.9rem;">16GB RAM, 256GB SSD</p>
+                <h4 style="color: var(--accent-color); margin: 15px 0; font-size: 1.2rem;">517 853 ₸</h4>
+                <button class="btn" onclick="event.stopPropagation(); goToProduct(3)">Подробнее / В корзину</button>
+            </div>
+            
+            <div class="card-3d" onclick="goToProduct(4)" style="cursor: pointer;">
+                <div style="height: 180px; border-radius: 10px; margin-bottom: 15px; background: url('https://resources.cdn-kaspi.kz/img/m/p/hb7/h5e/64511113199646.jpg?format=gallery-large') center/cover;"></div>
+                <h3>Наушники Apple AirPods Pro 2nd generation белый</h3>
+                <p style="color:#666; font-size: 0.9rem;">шумоподавление, оригинал, комлектация полная</p>
+                <h4 style="color: var(--accent-color); margin: 15px 0; font-size: 1.2rem;">111 505 ₸</h4>
+                <button class="btn" onclick="event.stopPropagation(); goToProduct(4)">Подробнее / В корзину</button>
+            </div>
+            
+            <div class="card-3d" onclick="goToProduct(5)" style="cursor: pointer;">
+                <div style="height: 180px; border-radius: 10px; margin-bottom: 15px; background: url('https://resources.cdn-kaspi.kz/img/m/p/h14/h3f/84902649200670.jpg?format=gallery-large') center/cover;"></div>
+                <h3>Power Bank 20000</h3>
+                <p style="color:#666; font-size: 0.9rem;">Быстрая зарядка, 65W</p>
+                <h4 style="color: var(--accent-color); margin: 15px 0; font-size: 1.2rem;">11 990 ₸</h4>
+                <button class="btn" onclick="event.stopPropagation(); goToProduct(5)">Подробнее / В корзину</button>
+            </div>
+            
+            <div class="card-3d" onclick="goToProduct(6)" style="cursor: pointer;">
+                <div style="height: 180px; border-radius: 10px; margin-bottom: 15px; background: url('https://resources.cdn-kaspi.kz/img/m/p/pe0/pad/46342527.jpg?format=gallery-large') center/cover;"></div>
+                <h3>Клавиатура MCHOSE G75 Pro черный</h3>
+                <p style="color:#666; font-size: 0.9rem;">Эта клавиатура идеально подходит для геймеров, офисных работников и всех, кто ценит комфорт и функциональность в работе.
+
+</p>
+                <h4 style="color: var(--accent-color); margin: 15px 0; font-size: 1.2rem;">31 899 ₸</h4>
+                <button class="btn" onclick="event.stopPropagation(); goToProduct(6)">Подробнее / В корзину</button>
+            </div>
+            
+            <div class="card-3d" onclick="goToProduct(7)" style="cursor: pointer;">
+                <div style="height: 180px; border-radius: 10px; margin-bottom: 15px; background: url('https://resources.cdn-kaspi.kz/img/m/p/p00/p18/7079036.png?format=gallery-large') center/cover;"></div>
+                <h3>Смарт-часы Apple Watch SE GPS Gen.2 2024 S/M 40 мм черный-черный</h3>
+                <p style="color:#666; font-size: 0.9rem;">GPS, ЭКГ, титановый корпус</p>
+                <h4 style="color: var(--accent-color); margin: 15px 0; font-size: 1.2rem;">125 057 ₸</h4>
+                <button class="btn" onclick="event.stopPropagation(); goToProduct(7)">Подробнее / В корзину</button>
+            </div>
+            
+            <div class="card-3d" onclick="goToProduct(8)" style="cursor: pointer;">
+                <div style="height: 180px; border-radius: 10px; margin-bottom: 15px; background: url('https://resources.cdn-kaspi.kz/img/m/p/h17/h4b/86488992579614.jpg?format=gallery-large') center/cover;"></div>
+                <h3>Мышь Attack Shark X11 белый</h3>
+                <p style="color:#666; font-size: 0.9rem;">Беспроводная мышка, 22000.0 dpi</p>
+                <h4 style="color: var(--accent-color); margin: 15px 0; font-size: 1.2rem;">10 889 ₸</h4>
+                <button class="btn" onclick="event.stopPropagation(); goToProduct(8)">Подробнее / В корзину</button>
+            </div>
+
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

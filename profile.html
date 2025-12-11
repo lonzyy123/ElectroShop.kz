@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет - ElectroShop.kz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">⚡ ElectroShop.kz</div>
+        <div class="nav-links">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="profile.html" style="color:var(--accent-color)">Профиль</a>
+        </div>
+        <div class="controls" style="display: flex; align-items: center;">
+            <button id="theme-btn" class="theme-toggle">🌙</button>
+            <button id="cart-nav-btn" class="cart-nav-btn" onclick="toggleMiniCart()">
+                <i class="fas fa-shopping-cart"></i> 
+                <span class="cart-badge" id="cart-nav-count">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mini-cart" class="mini-cart">
+        <div class="mini-cart-header">
+            <h3>🛒 Моя корзина</h3>
+            <button onclick="toggleMiniCart()" style="background: none; border: none; font-size: 1.5rem; color: var(--text-color); cursor: pointer;">&times;</button>
+        </div>
+        
+        <div id="mini-cart-items-list" class="mini-cart-items-list">
+            </div>
+
+        <div class="mini-cart-footer">
+            <div style="display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: bold; margin-bottom: 15px;">
+                <span>Итого:</span>
+                <span id="mini-cart-total" style="color: var(--accent-color);">0 ₸</span>
+            </div>
+            <button class="btn" onclick="window.location.href='payment.html'">Перейти к оформлению</button>
+            <button class="btn btn-outline" onclick="toggleMiniCart()" style="margin-top: 10px; color: #888; border-color: #888; background: transparent;">Продолжить покупки</button>
+        </div>
+    </div>
+
+    <div class="container fade-in">
+        <div class="card-3d" style="display: flex; gap: 40px; align-items: start; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 250px; text-align: center;">
+                <div style="width: 140px; height: 140px; background: #ddd; border-radius: 50%; margin: 0 auto; border: 4px solid var(--bg-color); box-shadow: 0 5px 15px rgba(0,0,0,0.1); background-image: url('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300'); background-size: cover;"></div>
+                
+                <h2 id="profile-name" style="margin-top: 20px;">Загрузка...</h2>
+                <p id="profile-city" style="color: var(--accent-color); font-weight: 500;">...</p>
+                
+                <div style="margin-top: 30px; padding: 20px; background: var(--bg-color); border-radius: 12px; text-align: left;">
+                    <h4 style="margin-bottom: 10px;">🛒 Моя корзина</h4>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Количество:</span>
+                        <span id="cart-count" style="font-weight: bold;">0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                        <span>Итого:</span>
+                        <span id="cart-total" style="color: var(--accent-color); font-weight: bold;">0 ₸</span>
+                    </div>
+                    <button class="btn" onclick="window.location.href='payment.html'" style="margin-top: 15px; font-size: 0.9rem;">Оформить заказ</button>
+                </div>
+            </div>
+
+            <div style="flex: 2; min-width: 300px;">
+                <h3 style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">⚙️ Настройки профиля</h3>
+                
+                <form id="profile-form">
+                    <div style="display: flex; justify-content: space-between; align-items: center; background: var(--input-bg); padding: 10px; border-radius: 8px; margin-bottom: 20px; border: 1px solid var(--border-color);">
+                        <label style="font-weight: bold;">Тема оформления:</label>
+                        <select id="theme-select" style="padding: 8px; border-radius: 5px; background: var(--card-bg); color: var(--text-color);">
+                            <option value="light">Светлая 🌙</option>
+                            <option value="dark">Тёмная ☀️</option>
+                        </select>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <label style="font-size: 0.9rem; font-weight: bold;">Имя Фамилия</label>
+                            <input type="text" id="input-name" placeholder="Введи имя">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.9rem; font-weight: bold;">Город</label>
+                            <input type="text" id="input-city" placeholder="Например: Астана">
+                        </div>
+                    </div>
+
+                    <label style="font-size: 0.9rem; font-weight: bold;">Телефон</label>
+                    <input type="tel" id="input-phone" placeholder="+7 (700) 000 00 00">
+
+                    <label style="font-size: 0.9rem; font-weight: bold;">Адрес доставки</label>
+                    <input type="text" id="input-address" placeholder="Улица, дом, квартира">
+
+                    <div style="margin-top: 30px; display: flex; gap: 15px;">
+                        <button type="submit" class="btn" style="flex: 2;">Сохранить изменения</button>
+                        <button type="button" id="logout-btn" class="btn btn-outline" style="flex: 1; border-color: #ff4444; color: #ff4444;">Выйти</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
